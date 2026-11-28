@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>War Gallery - Hunger Plan</title>
+    <link rel="stylesheet" href="doraemon.css">
+</head>
+<body>
+    <!-- แถบเมนูด้านบน -->
+    <nav>
+        <div class="container">
+            <div class="nav-con">
+                <div class="logo" onclick="toggleImage()">
+                    <a href="javascript:void(0)">
+                        <img src="Swastika.svg" alt="Logo" class="img-default">
+                        <img src="Nazi_Emblem.svg" alt="Logo Hover" class="img-hover">
+                        <span>The Hunger Plan</span>
+                    </a>
+                </div>
+                <ul class="menu">
+                    <li><a href="nazi.html">Home</a></li>
+                    <li><a href="story.html">Story</a></li>
+                    <li><a href="places.html">The Nazi Map</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="gallery.html" class="active-menu">War Gallery</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ส่วนแสดงข้อความและรูป Under Construction -->
+    <section class="construction-section">
+        <div class="construction-box">
+            <img src="Underconstruction.webp" alt="Under Construction" class="construction-img">
+            <h1>War Gallery Under Construction!</h1>
+            <a href="nazi.html" class="back-home-btn">Back to Home</a>
+        </div>
+    </section>
+
+    <!-- ป๊อปอัปโลโก้ & เสียงประกอบ -->
+    <div id="popup-box" class="popup-overlay" onclick="closeModal(event)">
+        <div class="popup-content">
+            <span class="close-btn" onclick="toggleImage()">&times;</span>
+            <img src="Nazi_HitlerSpeech.png" alt="Parade Image">
+            <p class="caption">2 May 1939</p>
+        </div>
+    </div>
+
+    <audio id="popup-sound" src="BookOpening.mp3" preload="auto"></audio>
+    <audio id="bg-music" src="BGM.mp3" loop preload="auto"></audio>
+    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">Music: OFF</button>
+
+    <!-- เรียกใช้ไฟล์ควบคุมเพลงต่อเนื่อง -->
+    <script src="music.js"></script>
+
+    <script>
+        function toggleImage() {
+            var box = document.getElementById("popup-box");
+            var sound = document.getElementById("popup-sound");
+
+            if (box.style.display === "flex") {
+                box.style.display = "none";
+                sound.pause();
+                sound.currentTime = 0;
+            } else {
+                box.style.display = "flex";
+                sound.currentTime = 0;
+                sound.play();
+            }
+        }
+
+        function closeModal(event) {
+            var box = document.getElementById("popup-box");
+            var sound = document.getElementById("popup-sound");
+
+            if (event.target === box) {
+                box.style.display = "none";
+                sound.pause();
+                sound.currentTime = 0;
+            }
+        }
+    </script>
+</body>
+</html>

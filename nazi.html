@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunger Plan</title>
+    <link rel="stylesheet" href="doraemon.css">
+</head>
+<body>
+    <!-- 1. หน้าต่างแจ้งเตือนก่อนเข้าเว็บ -->
+    <div id="warning-modal" class="warning-overlay">
+        <div class="warning-box">
+            <h2>WARNING!</h2>
+            <img src="Hitler_from_behind.jpeg" alt="Warning Image" class="warning-img">
+            <p>This website contains sensitive content that may be disturbing to some viewers. Do you still wish to proceed to this website?</p>
+            <div class="warning-buttons">
+                <button onclick="enterSite()" class="btn-proceed">
+                <span class="btn-text">Yes, Enter</span>
+                <img src="Swastika.svg" alt="Enter" class="btn-icon">
+                </button>
+                 <button onclick="leaveSite()" class="btn-leave">No, Leave</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. แถบเมนูด้านบน -->
+    <nav>
+        <div class="container">
+            <div class="nav-con">
+                <div class="logo" onclick="toggleImage()">
+                    <a href="javascript:void(0)">
+                        <img src="Swastika.svg" alt="Logo" class="img-default">
+                        <img src="Nazi_Emblem.svg" alt="Logo Hover" class="img-hover">
+                        <span>The Hunger Plan</span>
+                    </a>
+                </div>
+                <ul class="menu">
+                    <li><a href="nazi.html">Home</a></li>
+                    <li><a href="story.html">Story</a></li>
+                    <li><a href="places.html">The Nazi Map</a></li>
+                    <li><a href="timeline.html">Timeline</a></li>
+                    <li><a href="gallery.html">War Gallery</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. สไลด์โชว์รูปภาพเลื่อนอัตโนมัติพร้อมปุ่มกดไปหน้าต่างๆ -->
+    <section class="hero-slider">
+        <!-- สไลด์ที่ 1: Story -->
+        <div class="slide active">  
+            <img src="jew_starving.jpg" alt="Story Slide">
+            <div class="slide-overlay">
+                <a href="story.html" class="slide-btn">Story</a>
+            </div>
+        </div>
+
+        <!-- สไลด์ที่ 2: Places -->
+        <div class="slide">
+            <img src="Auschwitz.png" alt="Places Slide">
+            <div class="slide-overlay">
+                <a href="places.html" class="slide-btn">The Nazi Map</a>
+            </div>
+        </div>
+
+        <!-- สไลด์ที่ 3: People -->
+        <div class="slide">
+            <img src="Hitler_and_his_friends.webp" alt="People Slide">
+            <div class="slide-overlay">
+                <a href="timeline.html" class="slide-btn">Timeline</a>
+            </div>
+        </div>
+
+        <!-- สไลด์ที่ 4: War Gallery -->
+        <div class="slide">
+            <img src="Soviet_Soldiers_crossing.png" alt="War Gallery Slide">
+            <div class="slide-overlay">
+                <a href="gallery.html" class="slide-btn">War Gallery</a>
+            </div>
+        </div>
+
+        <!-- ลูกศรเลื่อนซ้าย-ขวา -->
+        <button class="slider-arrow prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="slider-arrow next" onclick="changeSlide(1)">&#10095;</button>
+
+        <!-- จุดไข่ปลาบอกตำแหน่งสไลด์ -->
+        <div class="slider-dots">
+            <span class="dot active" onclick="currentSlide(0)"></span>
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- 4. ป๊อปอัปรูปภาพตอนกดที่โลโก้สวัสติกะ -->
+    <div id="popup-box" class="popup-overlay" onclick="closeModal(event)">
+        <div class="popup-content">
+            <span class="close-btn" onclick="toggleImage()">&times;</span>
+            <img src="Nazi_HitlerSpeech.png" alt="Parade Image">
+            <p class="caption">2 May 1939</p>
+        </div>
+    </div>
+
+    <!-- 5. ไฟล์เสียงต่างๆ และปุ่มเปิด-ปิดเพลง -->
+    <audio id="popup-sound" src="BookOpening.mp3" preload="auto"></audio>
+    <audio id="bg-music" src="BGM.mp3" loop preload="auto"></audio>
+    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">Music: OFF</button>
+
+    <!-- 6. เนื้อหาส่วน Nazi Germany -->
+    <section class="maincontent">
+        <div class="container">
+            <div class="maincontent-con">
+                <div class="maincontent-info">
+                    <h3>Nazi Germany</h3>
+                    <p>Nazi Germany, officially the German Reich and later the Greater German Reich, was the German state between 1933 and 1945, when Adolf Hitler and the Nazi Party controlled the country, transforming it into a totalitarian dictatorship. The Third Reich, meaning "Third Empire", was the Nazi claim that Nazi Germany was the successor to the Holy Roman Empire (800-1806) and the German Empire (1871-1918); the Nazis called it the Thousand-Year Reich, but it ended just 12 years later in May 1945, when the Allies defeated Germany and entered Berlin, ending World War II in Europe. (Source: Wikipedia)</p>
+                    <a href="javascript:void(0)" onclick="openLifeGallery()" class="maincontent-btn">Life in the Nazi-era Germany</a>
+                </div>
+
+                <div class="maincontent-img">
+                    <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Reichsadler_Deutsches_Reich_%281935%E2%80%931945%29.svg/250px-Reichsadler_Deutsches_Reich_%281935%E2%80%931945%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail" alt="">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ป๊อปอัปแกลเลอรีรูปภาพ Life in the Nazi-era Germany (รูปซ้าย - คำอธิบายขวา) -->
+    <div id="life-gallery-modal" class="gallery-overlay" onclick="closeLifeModal(event)">
+        <div class="gallery-box">
+            <span class="gallery-close" onclick="closeLifeGallery()">&times;</span>
+            
+            <div class="gallery-content-wrapper">
+                <!-- ฝั่งซ้าย: รูปภาพ + ปุ่มลูกศรซ้าย-ขวา + ตัวเลขลำดับ -->
+                <div class="gallery-left">
+                    <button class="gallery-arrow gallery-prev" onclick="changeLifeSlide(-1)">&#10094;</button>
+                    <img id="life-gallery-img" src="Life_under_Nazi/1_Local_communist.jpg" alt="Life in Nazi Germany">
+                    <button class="gallery-arrow gallery-next" onclick="changeLifeSlide(1)">&#10095;</button>
+                    <p id="life-gallery-counter" class="gallery-counter">1 / 9</p>
+                </div>
+
+                <!-- ฝั่งขวา: หัวข้อและคำอธิบายทีละรูป -->
+                <div class="gallery-right">
+                    <p id="life-gallery-desc">Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+    <!-- เรียกใช้ไฟล์ควบคุมเพลงต่อเนื่อง -->
+    <script src="music.js"></script>
+
+    <script>
+        // เช็กว่าเคยกดเข้าเว็บไปแล้วในแท็บนี้หรือไม่
+        if (sessionStorage.getItem("warningAccepted") === "true") {
+            document.getElementById("warning-modal").style.display = "none";
+        }
+
+        // ปิดหน้าต่างแจ้งเตือน และเริ่มเล่นเพลงพื้นหลังทันที
+        function enterSite() {
+            document.getElementById("warning-modal").style.display = "none";
+            sessionStorage.setItem("warningAccepted", "true");
+            
+            bgMusic.play();
+            musicBtn.innerHTML = "Music: ON";
+            sessionStorage.setItem("musicPlaying", "true");
+        }
+
+        // ออกจากเว็บไซต์ไปยัง Google
+        function leaveSite() {
+            window.location.href = "https://www.google.com";
+        }
+
+        // เปิด-ปิดป๊อปอัปโลโก้พร้อมเล่นเสียงเอฟเฟกต์
+        function toggleImage() {
+            var box = document.getElementById("popup-box");
+            var sound = document.getElementById("popup-sound");
+
+            if (box.style.display === "flex") {
+                box.style.display = "none";
+                sound.pause();
+                sound.currentTime = 0;
+            } else {
+                box.style.display = "flex";
+                sound.currentTime = 0;
+                sound.play();
+            }
+        }
+
+        // คลิกพื้นที่ว่างเพื่อปิดป๊อปอัปโลโก้
+        function closeModal(event) {
+            var box = document.getElementById("popup-box");
+            var sound = document.getElementById("popup-sound");
+
+            if (event.target === box) {
+                box.style.display = "none";
+                sound.pause();
+                sound.currentTime = 0;
+            }
+        }
+
+        // --- ระบบสไลด์โชว์เลื่อนอัตโนมัติ ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slide");
+        const dots = document.querySelectorAll(".dot");
+        let slideTimer;
+
+        function showSlide(n) {
+            if (n >= slides.length) slideIndex = 0;
+            if (n < 0) slideIndex = slides.length - 1;
+
+            slides.forEach(slide => slide.classList.remove("active"));
+            dots.forEach(dot => dot.classList.remove("active"));
+
+            slides[slideIndex].classList.add("active");
+            dots[slideIndex].classList.add("active");
+        }
+
+        function changeSlide(n) {
+            slideIndex += n;
+            showSlide(slideIndex);
+            resetTimer();
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            showSlide(slideIndex);
+            resetTimer();
+        }
+
+        function startAutoSlide() {
+            slideTimer = setInterval(() => {
+                slideIndex++;
+                showSlide(slideIndex);
+            }, 5000);
+        }
+
+        function resetTimer() {
+            clearInterval(slideTimer);
+            startAutoSlide();
+        }
+
+        startAutoSlide();
+
+        // --- ระบบแกลเลอรีรูปภาพพร้อมคำอธิบายทั้ง 9 รูป ---
+        const lifeSlides = [
+            {
+                src: "Life_under_Nazi/1_Local_communist.jpg",
+                desc: "A communist is taken away by SA and SS men."
+            },
+            {
+                src: "Life_under_Nazi/2_Nazi_Art.jpg",
+                desc: "The Nazi regime strictly controlled art and culture, promoting heroic, idealized depictions of Aryan life while banning modern works they labeled as 'Degenerate Art'."
+            },
+            {
+                src: "Life_under_Nazi/3_Hitler_youth.avif",
+                desc: "Hitler Youth boys."
+            },
+            {
+                src: "Life_under_Nazi/4_Boys_and_rifles.jpg",
+                desc: "Hitler Youth boys and rifles."
+            },
+            {
+                src: "Life_under_Nazi/5_BDM.webp",
+                desc: "Hitler Youth girls."
+            },
+            {
+                src: "Life_under_Nazi/6_Hitler_at_the_front.jpg",
+                desc: '"Hitler at the Front" by Emil Scheibe (1942).'
+            },
+            {
+                src: "Life_under_Nazi/7_joy_through_gymnastic.png",
+                desc: 'A Nazi "Strength through Joy" gymnastics event (1937).'
+            },
+            {
+                src: "Life_under_Nazi/8_jew_complain.jpg",
+                desc: "A Jewish lawyer is forced to marched barefoot through the streets of Munich."
+            },
+            {
+                src: "Life_under_Nazi/9_German1933.jpg",
+                desc: "Following Adolf Hitler's appointment as Chancellor in January 1933, Nazi propaganda rapidly reshaped German society. Note that 'Jude' in German is the standard noun meaning 'Jew'."
+            }
+        ];
+        let lifeIndex = 0;
+
+        function closeLifeModal(event) {
+            if (event.target === document.getElementById("life-gallery-modal")) {
+                closeLifeGallery();
+            }
+        }
+
+        function changeLifeSlide(step) {
+            lifeIndex += step;
+            if (lifeIndex >= lifeSlides.length) {
+                lifeIndex = 0;
+            } else if (lifeIndex < 0) {
+                lifeIndex = lifeSlides.length - 1;
+            }
+            updateLifeSlide();
+        }
+
+        function updateLifeSlide() {
+            const current = lifeSlides[lifeIndex];
+            document.getElementById("life-gallery-img").src = current.src;
+            document.getElementById("life-gallery-desc").innerText = current.desc;
+            document.getElementById("life-gallery-counter").innerText = (lifeIndex + 1) + " / " + lifeSlides.length;
+        }
+
+        function openLifeGallery() {
+            lifeIndex = 0;
+            updateLifeSlide();
+            document.getElementById("life-gallery-modal").style.display = "flex";
+
+            var sound = document.getElementById("popup-sound");
+            sound.currentTime = 0;
+            sound.play();
+        }
+
+        function closeLifeGallery() {
+            document.getElementById("life-gallery-modal").style.display = "none";
+
+            var sound = document.getElementById("popup-sound");
+            sound.pause();
+            sound.currentTime = 0;
+        }
+    </script>
+</body>
+</html>

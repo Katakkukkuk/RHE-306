@@ -1,0 +1,943 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+nav {
+    padding: 1rem;
+    background-color: black;
+}
+
+.nav-con {
+    display: flex;
+    justify-content: space-between;
+}
+
+.logo a {
+    font-size: 2rem;
+    color: white;
+    text-decoration: none;
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.menu li {
+    margin: 0 1rem;
+}
+
+.menu li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.menu li a:hover {
+    background-color: #cc0000;
+    color: black;
+}
+
+/* ตั้งค่าโลโก้สลับรูปตอนชี้เมาส์ */
+.logo img {
+    width: 60px !important;
+    height: 32px !important;
+    object-fit: contain;
+    object-position: center;
+}
+
+.logo .img-default {
+    display: block;
+    filter: invert(1) !important;
+}
+
+.logo .img-hover {
+    display: none;
+    filter: invert(1) !important;
+}
+
+.logo a:hover .img-default {
+    display: none;
+}
+
+.logo a:hover .img-hover {
+    display: block;
+}
+
+/* --- หน้าต่างแจ้งเตือนก่อนเข้าเว็บ --- */
+.warning-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.92);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.warning-box {
+    background-color: #0d0d0d;
+    color: white;
+    padding: 30px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.65);
+}
+
+.warning-box h2 {
+    color: #e60000;
+    font-size: 30px;
+    margin-bottom: 18px;
+    letter-spacing: 1.5px;
+}
+
+.warning-img {
+    max-height: 240px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    margin: 0 auto 20px auto;
+    border: 1px solid #000000;
+    box-shadow: 0 0 18px black;
+}
+
+.warning-box p {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    color: #e0e0e0;
+}
+
+.warning-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.warning-buttons button {
+    padding: 10px 26px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-proceed {
+    background-color: #cc0000;
+    color: white;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 125px;
+    height: 40px;
+}
+
+.btn-proceed:hover {
+    background-color: #990000;
+}
+
+/* สถานะปกติ: แสดงข้อความ ซ่อนรูป */
+.btn-proceed .btn-icon {
+    display: none;
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    filter: invert(1); /* เปลี่ยนสีไอคอนให้เป็นสีขาวตัดกับพื้นแดง */
+}
+
+/* เมื่อเลื่อนเมาส์ชี้: ซ่อนข้อความ แสดงไอคอนแทน */
+.btn-proceed:hover .btn-text {
+    display: none;
+}
+
+.btn-proceed:hover .btn-icon {
+    display: block;
+}
+
+.btn-leave {
+    background-color: #3a3a3a;
+    color: white;
+}
+
+.btn-leave:hover {
+    background-color: #222222;
+}
+
+/* --- ป๊อปอัปรูปภาพตอนกดโลโก้ --- */
+.popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    position: relative;
+    background-color: rgb(0, 0, 0);
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 90%;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+}
+
+.close-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    width: 34px;
+    height: 34px;
+    background-color: #cc0000;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #990000;
+}
+
+.popup-content img {
+    max-width: 450px;
+    max-height: 75vh;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 2px solid #222;
+}
+
+.popup-content .caption {
+    margin-top: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* ปุ่มควบคุมเพลงพื้นหลังมุมขวาล่าง */
+.music-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #1a1a1a;
+    color: white;
+    border: 1px solid #cc0000;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    z-index: 900;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    transition: background-color 0.2s;
+}
+
+.music-btn:hover {
+    background-color: #cc0000;
+}
+
+/* --- ระบบ Hero Image Slider --- */
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    background-color: #111;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    animation: fadeEffect 0.8s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.75);
+}
+
+.slide-overlay {
+    position: absolute;
+    bottom: 85px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+.slide-btn {
+    display: inline-block;
+    padding: 14px 60px;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: white;
+    border: 2px solid #cc0000;
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.slide-btn:hover {
+    background-color: #cc0000;
+    color: white;
+    box-shadow: 0 0 15px rgba(204, 0, 0, 0.8);
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    font-size: 28px;
+    padding: 14px 18px;
+    cursor: pointer;
+    z-index: 20;
+    transition: background-color 0.3s;
+}
+
+.slider-arrow:hover {
+    background-color: #cc0000;
+}
+
+.prev {
+    left: 20px;
+}
+
+.next {
+    right: 20px;
+}
+
+/* จุดไข่ปลาบอกตำแหน่งสไลด์ด้านล่าง */
+.slider-dots {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 20;
+}
+
+/* สถานะปกติ: เป็นจุดวงกลม */
+.dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid white;
+    background-color: transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+/* สไลด์ที่กำลังแสดงผลอยู่: จุดสีแดงทึบ */
+.dot.active {
+    background-color: #cc0000;
+    border-color: #cc0000;
+}
+
+/* เมื่อเอาเมาส์ชี้: ซ่อนจุดวงกลม แล้วดึง Swastika.svg มาแสดงแทน */
+.dot:hover {
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: url('Swastika.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    width: 18px;
+    height: 18px;
+    filter: invert(1);
+    transform: scale(1.2);
+}
+
+/* หากเอาเมาส์ชี้จุดที่กำลัง active อยู่ ให้สวัสติกะเป็นสีแดง */
+.dot.active:hover {
+    filter: invert(13%) sepia(95%) saturate(7154%) hue-rotate(359deg) brightness(95%) contrast(116%);
+}
+
+/* --- ส่วนเนื้อหา About Nazi พื้นหลังสีดำ และจัดข้อความซ้าย-รูปขวา --- */
+.maincontent {
+    background-color: #0d0d0d;
+    color: white;
+    padding: 60px 20px;
+    border-top: 2px solid #cc0000;
+}
+
+.maincontent-con {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.maincontent-info {
+    flex: 1;
+}
+
+.maincontent-info h3 {
+    font-size: 32px;
+    color: #e60000;
+    margin-bottom: 18px;
+}
+
+.maincontent-info p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dddddd;
+    margin-bottom: 25px;
+}
+
+.maincontent-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    background-color: #cc0000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.maincontent-btn:hover {
+    background-color: #990000;
+}
+
+.maincontent-img {
+    flex-shrink: 0;
+}
+
+.maincontent-img img {
+    width: 240px;
+    height: auto;
+    display: block;
+    filter: invert(1);
+}
+
+/* --- ป๊อปอัปแกลเลอรี Life in the Nazi-era Germany (รูปซ้าย - คำอธิบายขวา) --- */
+.gallery-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.88);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery-box {
+    position: relative;
+    background-color: #111;
+    padding: 35px 40px;
+    border: 2px solid #000000;
+    border-radius: 8px;
+    width: 92%;
+    max-width: 1050px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-content-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.gallery-left {
+    position: relative;
+    flex: 1.3;
+    padding: 0 55px;
+    text-align: center;
+}
+
+.gallery-left img {
+    max-width: 100%;
+    max-height: 65vh;
+    width: auto;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border: 1px solid #444;
+}
+
+.gallery-right {
+    flex: 1;
+    text-align: left;
+    color: white;
+    border-left: 2px solid #cc0000;
+    padding-left: 30px;
+}
+
+.gallery-right h4 {
+    font-size: 24px;
+    color: #e60000;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}
+
+.gallery-right p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #dddddd;
+}
+
+.gallery-close {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    width: 34px;
+    height: 34px;
+    background-color: #cc0000;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    line-height: 32px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+    transition: background-color 0.2s;
+}
+
+.gallery-close:hover {
+    background-color: #990000;
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 45%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.7);
+    color: white;
+    border: 1px solid #cc0000;
+    font-size: 22px;
+    padding: 10px 14px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.gallery-arrow:hover {
+    background-color: #cc0000;
+}
+
+.gallery-prev {
+    left: 0;
+}
+
+.gallery-next {
+    right: 0;
+}
+
+.gallery-counter {
+    margin-top: 12px;
+    color: #aaaaaa;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* --- หน้า War Gallery Under Construction --- */
+.menu li a.active-menu {
+    background-color: #cc0000;
+    color: white;
+}
+
+.construction-section {
+    background-color: #0d0d0d;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    border-top: 2px solid #000000;
+}
+
+.construction-box {
+    text-align: center;
+    max-width: 600px;
+}
+
+.construction-img {
+    max-width: 280px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 25px auto;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.35);
+}
+
+.construction-box h1 {
+    color: #ffffff;
+    font-size: 34px;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+}
+
+.back-home-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background-color: #cc0000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+}
+
+.back-home-btn:hover {
+    background-color: #990000;
+}
+
+/* --- หน้า Story (รายการ Chapters) --- */
+.story-section {
+    background-color: #0d0d0d;
+    min-height: calc(100vh - 70px);
+    padding: 40px 20px;
+    border-top: 2px solid #000000;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 0 30px 28px 30px;
+    margin-bottom: 28px;
+    border-bottom: 2px solid #cc0000;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+    border-radius: 6px;
+}
+
+.chapter-item:hover {
+    background-color: #161616;
+}
+
+.chapter-img {
+    width: 170px;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #333;
+    flex-shrink: 0;
+}
+
+.chapter-title {
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: normal;
+    transition: color 0.25s ease;
+}
+
+.chapter-item:hover .chapter-title {
+    color: #e60000;
+}
+
+/* สลับฝั่งสำหรับ Chapter คู่ (ข้อความซ้าย - รูปขวา) */
+.chapter-item.chapter-reverse {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+}
+
+/* ปรับขนาดรูปทรงแนวนอนสำหรับรูปวัยเด็กใน Chapter 2 */
+.chapter-img-wide {
+    width: 310px;
+    height: 190px;
+    object-fit: cover;
+}
+
+/* --- หน้า Timeline --- */
+.timeline-section {
+    background-color: #0d0d0d;
+    color: white;
+    padding: 60px 20px 80px 20px;
+    border-top: 2px solid #000000;
+    min-height: calc(100vh - 70px);
+}
+
+.timeline-header {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 60px auto;
+}
+
+.timeline-header h1 {
+    font-size: 36px;
+    color: #ffffff;
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+}
+
+.timeline-header p {
+    font-size: 16px;
+    color: #cccccc;
+    line-height: 1.6;
+}
+
+/* เส้นแกนกลางแนวตั้งสีแดง */
+.timeline-container {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #cc0000;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+/* กล่องแต่ละเหตุการณ์ */
+.timeline-item {
+    padding: 15px 40px;
+    position: relative;
+    background-color: inherit;
+    width: 50%;
+}
+
+/* จุดวงกลมบนเส้นแกนกลาง */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    right: -11px;
+    background-color: #0d0d0d;
+    border: 4px solid #cc0000;
+    top: 28px;
+    border-radius: 50%;
+    z-index: 1;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.timeline-item:hover::after {
+    background-color: #cc0000;
+    transform: scale(1.25);
+}
+
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-item.right::after {
+    left: -11px;
+}
+
+/* ลูกศรชี้เข้าหาเส้นกลาง */
+.timeline-item.left::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 30px;
+    width: 0;
+    z-index: 1;
+    right: 30px;
+    border: medium solid #222;
+    border-width: 10px 0 10px 10px;
+    border-color: transparent transparent transparent #cc0000;
+}
+
+.timeline-item.right::before {
+    content: " ";
+    height: 0;
+    position: absolute;
+    top: 30px;
+    width: 0;
+    z-index: 1;
+    left: 30px;
+    border: medium solid #222;
+    border-width: 10px 10px 10px 0;
+    border-color: transparent #cc0000 transparent transparent;
+}
+
+/* การ์ดเนื้อหาด้านใน */
+.timeline-content {
+    padding: 22px 26px;
+    background-color: #161616;
+    position: relative;
+    border-radius: 6px;
+    border: 1px solid #2b2b2b;
+    border-left: 4px solid #000000;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.timeline-item:hover .timeline-content {
+    transform: translateY(-4px);
+    border-color: #cc0000;
+}
+
+.timeline-year {
+    display: inline-block;
+    background-color: #cc0000;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.timeline-content h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.timeline-content p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cccccc;
+}
+
+/* รองรับหน้าจอมือถือ (Responsive) */
+@media screen and (max-width: 768px) {
+    .timeline-container::after {
+        left: 31px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+
+    .timeline-item.right {
+        left: 0%;
+    }
+
+    .timeline-item.left::after,
+    .timeline-item.right::after {
+        left: 20px;
+    }
+
+    .timeline-item.left::before,
+    .timeline-item.right::before {
+        left: 60px;
+        border: medium solid #cc0000;
+        border-width: 10px 10px 10px 0;
+        border-color: transparent #cc0000 transparent transparent;
+    }
+}
+
+/* --- หน้า Places (วิดีโอกึ่งกลางหน้าจอ) --- */
+.places-section {
+    background-color: #0d0d0d;
+    min-height: calc(100vh - 70px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 20px;
+    border-top: 2px solid #000000;
+}
+
+.places-content {
+    width: 100%;
+    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.places-video-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.85);
+    background-color: #000000;
+}
+
+.places-video {
+    width: 100%;
+    max-height: 75vh;
+    display: block;
+    object-fit: contain;
+    pointer-events: none; /* ป้องกันคนดูคลิกหยุดหรือควบคุมวิดีโอ */
+    user-select: none;
+}
+
+.video-credit {
+    margin-top: 16px;
+    font-size: 15px;
+    color: #aaaaaa;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.video-credit a {
+    color: #e60000;
+    font-weight: bold;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.video-credit a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}

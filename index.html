@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hunger Plan</title>
+    <link rel="stylesheet" href="doraemon.css">
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #0d0d0d;
+        }
+        #main-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- กรอบแสดงหน้าเว็บทั้งหมด (เวลาเปลี่ยนหน้า เพลงด้านล่างจะไม่สะดุดเลย) -->
+    <iframe id="main-frame" src="nazi.html"></iframe>
+
+    <!-- ตัวเล่นเพลงหลัก -->
+    <audio id="bg-music" src="BGM.mp3" loop preload="auto"></audio>
+    <button id="music-toggle" class="music-btn" onclick="toggleMusic()">Music: OFF</button>
+
+    <script>
+        var bgMusic = document.getElementById("bg-music");
+        var musicBtn = document.getElementById("music-toggle");
+        bgMusic.volume = 0.3;
+
+        function playGlobalMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerHTML = "Music: ON";
+            }
+        }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                musicBtn.innerHTML = "Music: ON";
+            } else {
+                bgMusic.pause();
+                musicBtn.innerHTML = "Music: OFF";
+            }
+        }
+    </script>
+</body>
+</html>
