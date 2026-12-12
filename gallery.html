@@ -30,12 +30,28 @@
         </div>
     </nav>
 
-    <!-- ส่วนแสดงข้อความและรูป Under Construction -->
-    <section class="construction-section">
-        <div class="construction-box">
-            <img src="Underconstruction.webp" alt="Under Construction" class="construction-img">
-            <h1>War Gallery Under Construction!</h1>
-            <a href="nazi.html" class="back-home-btn">Back to Home</a>
+    <!-- ส่วนสไลด์โชว์ War Gallery -->
+    <section class="war-gallery-section">
+        <div class="container">
+            <div class="war-gallery-header">
+                <h1>War Gallery</h1>
+            </div>
+
+            <div class="war-slider-container">
+                <div class="war-slide-frame">
+                    <button class="war-arrow war-prev" onclick="changeWarSlide(-1)">&#10094;</button>
+                    <img id="war-slide-img" src="War_gallery/Adolf_Hitler_in_Paris_1940.jpg" alt="War Gallery Image">
+                    <button class="war-arrow war-next" onclick="changeWarSlide(1)">&#10095;</button>
+                </div>
+
+                <div class="war-caption-box">
+                    <h2 id="war-slide-title">Adolf Hitler in Paris (1940)</h2>
+                    <p id="war-slide-counter" class="war-counter">1 / 15</p>
+                </div>
+
+                <!-- จุดไข่ปลาบอกตำแหน่งรูปภาพ -->
+                <div id="war-dots" class="war-dots"></div>
+            </div>
         </div>
     </section>
 
@@ -81,6 +97,139 @@
                 sound.currentTime = 0;
             }
         }
+
+        // --- ข้อมูลรูปภาพในโฟลเดอร์ War_gallery ทั้ง 15 รูป ---
+        const warSlides = [
+            {
+                src: "War_gallery/Adolf_Hitler_in_Paris_1940.jpg",
+                title: "Adolf Hitler in Paris (1940)"
+            },
+            {
+                src: "War_gallery/Bristol_Blitz.jpg",
+                title: "The Bristol Blitz (1940–1941)"
+            },
+            {
+                src: "War_gallery/Liverpool_Blitz.jpg",
+                title: "The Liverpool Blitz (1940–1941)"
+            },
+            {
+                src: "War_gallery/Pearl Harbor Attack.png",
+                title: "Attack on Pearl Harbor (1941)"
+            },
+            {
+                src: "War_gallery/Stalingrad.png",
+                title: "Battle of Stalingrad (1942–1943)"
+            },
+            {
+                src: "War_gallery/Italian soldier died.jpg",
+                title: "Fallen Italian Soldier"
+            },
+            {
+                src: "War_gallery/D-Day.jpg",
+                title: "D-Day: Normandy Landings (1944)"
+            },
+            {
+                src: "War_gallery/Death marches.jpg",
+                title: "Nazi Death Marches (1944–1945)"
+            },
+            {
+                src: "War_gallery/Bombing of Dresden.jpg",
+                title: "Bombing of Dresden (1945)"
+            },
+            {
+                src: "War_gallery/corps in Buchenwald.jpeg",
+                title: "Liberation of Buchenwald Camp (1945)"
+            },
+            {
+                src: "War_gallery/Mussolini_death.jpg",
+                title: "Death of Benito Mussolini (1945)"
+            },
+            {
+                src: "War_gallery/Hitler_death.jpg",
+                title: "Announcement of Hitler's Death (1945)"
+            },
+            {
+                src: "War_gallery/Soviet_troops_stroming_Reichstag.png",
+                title: "Soviet Troops Storming the Reichstag (1945)"
+            },
+            {
+                src: "War_gallery/Attlee,_Truman_and_Stalin_at_Potsdam.jpg",
+                title: "Attlee, Truman, and Stalin at Potsdam (1945)"
+            },
+            {
+                src: "War_gallery/Hiroshima_nuclear_bomb.avif",
+                title: "Atomic Bombing of Hiroshima (1945)"
+            }
+        ];
+
+        let warIndex = 0;
+        let warAutoTimer;
+
+        function initWarDots() {
+            const dotsContainer = document.getElementById("war-dots");
+            dotsContainer.innerHTML = "";
+            warSlides.forEach((_, index) => {
+                const dot = document.createElement("span");
+                dot.className = index === 0 ? "dot active" : "dot";
+                dot.onclick = () => {
+                    warIndex = index;
+                    updateWarSlide();
+                    resetWarTimer();
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateWarSlide() {
+            const current = warSlides[warIndex];
+            const imgEl = document.getElementById("war-slide-img");
+            
+            // รีเซ็ตแอนิเมชันให้รูปค่อยๆ เฟดขึ้นเวลาเปลี่ยนสไลด์
+            imgEl.style.animation = "none";
+            imgEl.offsetHeight; 
+            imgEl.style.animation = "fadeEffect 0.5s ease";
+
+            imgEl.src = current.src;
+            document.getElementById("war-slide-title").innerText = current.title;
+            document.getElementById("war-slide-counter").innerText = (warIndex + 1) + " / " + warSlides.length;
+
+            const dots = document.querySelectorAll("#war-dots .dot");
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle("active", idx === warIndex);
+            });
+        }
+
+        function changeWarSlide(step) {
+            warIndex += step;
+            if (warIndex >= warSlides.length) {
+                warIndex = 0;
+            } else if (warIndex < 0) {
+                warIndex = warSlides.length - 1;
+            }
+            updateWarSlide();
+            resetWarTimer();
+        }
+
+        function startWarAutoSlide() {
+            warAutoTimer = setInterval(() => {
+                warIndex = (warIndex + 1) % warSlides.length;
+                updateWarSlide();
+            }, 5000);
+        }
+
+        function resetWarTimer() {
+            clearInterval(warAutoTimer);
+            startWarAutoSlide();
+        }
+
+        // รองรับการกดปุ่มลูกศรซ้าย-ขวาบนคีย์บอร์ด
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "ArrowLeft") changeWarSlide(-1);
+            if (e.key === "ArrowRight") changeWarSlide(1);
+        });
+
+        initWarDots();
+        startWarAutoSlide();
     </script>
 </body>
 </html>

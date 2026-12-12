@@ -941,3 +941,121 @@ nav {
     color: #ffffff;
     text-decoration: underline;
 }
+
+/* --- หน้า War Gallery Slideshow --- */
+.war-gallery-section {
+    background-color: #0d0d0d;
+    min-height: calc(100vh - 70px);
+    padding: 40px 20px 60px 20px;
+    border-top: 2px solid #000000;
+    color: white;
+}
+
+.war-gallery-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.war-gallery-header h1 {
+    font-size: 36px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.war-slider-container {
+    max-width: 950px;
+    margin: 0 auto;
+    background-color: #141414;
+    border: 2px solid #222;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.war-slide-frame {
+    position: relative;
+    width: 100%;
+    height: 520px;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #2b2b2b;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.war-slide-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.war-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.65);
+    color: white;
+    border: 1px solid #cc0000;
+    font-size: 24px;
+    padding: 12px 16px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 4px;
+    transition: background-color 0.25s ease;
+}
+
+.war-arrow:hover {
+    background-color: #cc0000;
+}
+
+.war-prev {
+    left: 15px;
+}
+
+.war-next {
+    right: 15px;
+}
+
+.war-caption-box {
+    text-align: center;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 2px solid #cc0000;
+}
+
+.war-caption-box h2 {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+}
+
+.war-counter {
+    font-size: 14px;
+    color: #aaaaaa;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.war-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+@media screen and (max-width: 768px) {
+    .war-slide-frame {
+        height: 340px;
+    }
+    .war-caption-box h2 {
+        font-size: 20px;
+    }
+}
